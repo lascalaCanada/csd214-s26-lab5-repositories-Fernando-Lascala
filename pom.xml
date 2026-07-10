@@ -37,6 +37,15 @@
             <artifactId>hibernate-core</artifactId>
             <version>6.6.1.Final</version>
         </dependency>
+
+        <!-- H2 Database: In-Memory SQL engine for transient integration testing -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.2.224</version>
+            <scope>runtime</scope>
+        </dependency>
+
     </dependencies>
 
 </project>
