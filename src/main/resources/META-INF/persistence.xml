@@ -21,4 +21,25 @@
             <property name="hibernate.hbm2ddl.auto" value="create" />
         </properties>
     </persistence-unit>
+
+    <!-- UNIT 2: Local H2 (In-Memory SQL) -->
+    <persistence-unit name="h2-pu">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <properties>
+            <!-- Database Connection Settings -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver" />
+            <property name="jakarta.persistence.jdbc.url"    value="jdbc:h2:mem:bookstore_db;DB_CLOSE_DELAY=-1" />
+            <property name="jakarta.persistence.jdbc.user"   value="sa" />
+            <property name="jakarta.persistence.jdbc.password" value="" />
+
+            <!-- Hibernate Engine Settings -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect" />
+
+            <!-- Schema Strategy (create-drop: wipes the DB every time the JVM stops) -->
+            <property name="hibernate.hbm2ddl.auto" value="create-drop" />
+            <property name="hibernate.show_sql" value="true" />
+        </properties>
+    </persistence-unit>
+
 </persistence>
