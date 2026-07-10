@@ -92,3 +92,27 @@ Upon starting, the application will automatically populate the database if it de
  5. List items (Polymorphic Filtering)
 99. Quit
 ***********************
+```
+
+## LAb 5 - Reflection
+
+### 1. The Power of the Interface
+* When I changed the active repository between "InMemoryRepository", "H2Repository", and "ProdutRepository", inside of "Main.java". This is possible because "App.java" does not depend on a concrete implementarion; intead, it depends entirely on the "IRepository<Product>" interface. This shows how polymorphism and interfaces allow us to swap the structure layer without breaking the user interface or business logic.
+
+* In a real development team, this approach increases productivity. One developer can focus entirely on creating UI menus and business rules using a simple mock list, while another developer works at the same time to configure complex database and Hibernate settings. AS long as both developers follow the rules defined in the interface contract, their parts will connect perfectly.
+
+### 2. Algorithmic Complexity (O(n)) vs (O(1))
+* Implementing the "HashMap" repository was a good experience to see the difference between data structure. In the standard "ArrayList", looking up an object by DI requires an $O(n)$ linear scan, which means the program must check every single item in the list one by one. In contrast, the "HaspMap" uses a key-based index to achieve a constant-time lookup ($O(1)$), finding the element instantly.
+
+* When testing locally with just 3 or 4 items, both stragies feel identical to the user in the terminal because modern computers are very fast. However, for real enterprise applications that handle thousands of requests per second and millions of products, an $O(n)$ structures is necessary to keep the system fast and scalable as the data grows.
+
+### 3. Volatility vs Persistence
+* The main difference is that RAM-based repositories are volatile (all data is lost when the application stops), while SQL-based databased provide permanent persistence on the physical disk.
+
+* **In-Memory Repositories:** These are much better during early stages of development and when running automated unit tests. They don't need any complex database configuration, they have zero network delay, and they always start fresh, which makes testing fast and safe.
+* **SQL Database Repositories:** These are necessary for production environments. They ensure that data is never lost., handle multiple users accessing the application at the same time safely, and allow the system to handle advanced queries that simple RAM list cannot support.
+
+### 4. The Manual IoC Experience
+* Moving all the "new" keyword out of the application classes and putting them only inside "Main.java" was a major improvement. This manual inversion of Control (IoC) makes our system much easier to test because we can now inject a mock or memory repository in the "App" constructor during tests without touching the main application code.
+
+* This manual setup shows exactly what Spring Boot does automatically behind the scenes. In advanced projects, instead of writing a manual `switch-case` menu like we did in `Main.java`, Spring Boot acts as an automated Dependency Injection container. It automatically finds the classes, manages their creation, and injects the right dependencies where they are needed, removing the need for manual boilerplate code.
