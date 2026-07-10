@@ -10,4 +10,6 @@ public interface IRepository<T> {
     long count();
     int deleteAll();   // Returns total count of deleted database records
     void close();
+    // ADDED FOR LAB 5 CRITERIA:
+    String getDataSourceType();
 }

@@ -44,6 +44,12 @@ public class ProductRepository implements IRepository<ProductEntity> {
         return em.createQuery("SELECT p FROM ProductEntity p", ProductEntity.class).getResultList();
     }
 
+    // ALTERATION PART C (5.1): Implemented architecture label to support polymorphic data source tracking [7].
+    @Override
+    public String getDataSourceType() {
+        return "PERSISTENT MySQL (Production - Port 3333)";
+    }
+
     @Override
     public void delete(Long id) {
         EntityTransaction tx = em.getTransaction();
